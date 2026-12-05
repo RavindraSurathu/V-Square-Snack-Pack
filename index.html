@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V Square</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud, friendly late-night takeaway poster
+   IDEA an Aussie kebab-shop menu board + foil HSP tray, set up under the Charminar
+   PICTURE a big drawn snack pack (chips, meat, three sauce drizzles) on a stall counter, Charminar at dusk behind
+   COLOUR chip yellow ground, kebab-brown ink, chilli red accent, garlic white; night = brown ground, yellow accent
+   TYPE Bowlby One display + Work Sans text
+   LAYOUT laptop: title + order buttons across the top, scene full-bleed below; phone: title, scene, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffc21a,#1d120c);
+--ink:light-dark(#2a1709,#fff3dc);
+--soft:light-dark(#fff3dc,#2b1b12);
+--card:light-dark(#fffaf0,#2b1b12);
+--line:light-dark(#2a170933,#fff3dc2e);
+--red:#e2231a;
+--brown:light-dark(#2a1709,#ffc21a);
+--muted:light-dark(#5a3a1f,#e6cfae);
+--sky1:light-dark(#ffd75a,#3a2216);--sky2:light-dark(#ff9a3c,#120a06);--min:light-dark(#f7b24a,#4a2c1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:22px}
+p{margin:.4em 0 0;max-width:65ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--brown);color:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+nav b sup{font-size:.6em;margin-right:6px}
+nav b{font-family:"Bowlby One",sans-serif;font-weight:400;font-size:19px;margin-right:auto;color:var(--bg)}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px;color:var(--bg)}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.ph{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:24px}
+.hero h1{font-size:clamp(46px,8vw,92px)}
+.hero h1 span{display:block}
+.lede{font-size:18px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible+label,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-weight:600;font-size:15px}
+.scene{display:block;width:100%;height:clamp(260px,42vw,500px);background:var(--sky2)}
+.dark{background:var(--brown);color:var(--bg)}
+.dark .muted{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.muted{color:var(--muted)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:28px}
+.pack{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--line)}
+.pack p{margin:0;font-size:15px;color:var(--muted)}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;text-align:center}
+.sizes div{background:var(--soft);border-radius:10px;padding:8px 4px;font-size:13px}
+.sizes strong{display:block;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:24px}
+.list{list-style:none;padding:0;margin:10px 0 0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.list li span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.sauce{display:flex;gap:14px;align-items:flex-start;margin-top:14px}
+.dot{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.layers{display:flex;flex-direction:column;gap:6px}
+.layer{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;font-weight:600}
+.layer small{font-weight:400;margin-left:auto;text-align:right}
+.build{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:700;font-size:17px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.opts label em{font-style:normal;font-weight:400;color:var(--muted);white-space:nowrap}
+.opts input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts input:checked+label em{color:inherit}
+.ticket{position:sticky;top:76px;background:var(--card);border-radius:18px;padding:22px;border:2px solid var(--ink)}
+.ticket ul{list-style:none;padding:0;margin:10px 0;font-size:15px}
+.ticket li{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:12px;margin-bottom:14px}
+.total strong{font-family:"Bowlby One",sans-serif;font-weight:400;font-size:clamp(30px,4vw,40px);white-space:nowrap}
+.qty{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;font-weight:700;cursor:pointer}
+.hours{list-style:none;padding:0;margin:10px 0 0;max-width:420px}
+.hours li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.hours li span:last-child{white-space:nowrap;font-weight:700}
+.map{border-radius:18px;overflow:hidden;background:var(--sky1);min-height:260px}
+.map svg{display:block;width:100%;height:100%;min-height:260px}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.order a{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:18px;text-decoration:none;font-weight:700;font-size:20px;min-height:110px;justify-content:flex-end}
+.order a span{font-weight:400;font-size:14px}
+.order a:hover{transform:translateY(-2px)}
+.order a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.8}100%{transform:translateY(-26px);opacity:0}}
+.steam path{animation:rise 3.2s ease-in infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.5}html{scroll-behavior:auto}.btn:hover,.order a:hover{transform:none}}
+@media(max-width:860px){.hero,.story,.build{grid-template-columns:minmax(0,1fr)}.ticket{position:static}}
+@media(max-width:600px){nav a{font-size:14px}.hero{gap:16px}.scene{height:300px}.layer small{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <b>V<sup>2</sup> V Square</b>
+  <a href="#menu">Menu</a><a href="#build">Build a pack</a><a href="#story">What's an HSP?</a><a href="#visit">Visit</a><a href="#order">Order</a>
+</nav>
+<div class="ph">Draft site: prices, address, phone and links are placeholders until we confirm them.</div>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap hero">
+    <div>
+      <h1><span>Aussie snack packs,</span><span>made in Hyderabad.</span></h1>
+      <p class="lede">Hot chips, cheese, halal chicken or lamb shaved off the spit, and three sauces poured over the lot. The late-night favourite from Sydney and Melbourne kebab shops, now at a stall near you.</p>
+    </div>
+    <div>
+      <div class="btns">
+        <a class="btn main" id="wa-hero" href="https://wa.me/?text=Hi%20V%20Square!%20I'd%20like%20to%20order%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.6-4.1c-.5-.7-1.1-1.8-1.1-2.9 0-1.2.6-1.7.9-2 .2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg>Order on WhatsApp</a>
+        <a class="btn" href="#menu">See the menu</a>
+      </div>
+      <div class="facts"><span>Open 5 PM to 1 AM</span><span>Jubilee Hills, Hyderabad</span><span>From ₹199</span></div>
+    </div>
+  </div>
+</header>
+
+<svg class="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A snack pack of chips, meat and three sauces on a stall counter, with the Charminar at dusk behind it">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".5" stop-color="#bfc3c7"/><stop offset="1" stop-color="#e9eaec"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3f17"/><stop offset="1" stop-color="#3b1d0a"/></linearGradient>
+    <g id="chip"><rect x="-7" y="-26" width="14" height="52" rx="4" fill="#f7c443"/><rect x="-7" y="-26" width="5" height="52" rx="2.5" fill="#ffe08a"/><rect x="3" y="-26" width="4" height="52" rx="2" fill="#d99a1e"/></g>
+    <g id="meat"><path d="M-26 0c8-14 30-16 50-6 6 4 4 12-4 12-14 0-30 6-42 2-6-2-7-5-4-8Z" fill="#8a4a1f"/><path d="M-20 -2c10-8 26-9 40-3" stroke="#c07a3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="lamp"><path d="M0 0v16" stroke="#3b1d0a" stroke-width="2"/><circle cy="22" r="7" fill="#fff1b8"/><circle cy="22" r="13" fill="#fff1b8" opacity=".25"/></g>
+  </defs>
+  <rect width="1200" height="500" fill="url(#sky)"/>
+  <circle cx="930" cy="150" r="70" fill="#fff1b8" opacity=".7"/>
+  <!-- Charminar -->
+  <g fill="var(--min)">
+    <rect x="240" y="150" width="340" height="300"/>
+    <rect x="220" y="60" width="34" height="390"/><rect x="566" y="60" width="34" height="390"/>
+    <path d="M220 60q17-40 34 0Z"/><path d="M566 60q17-40 34 0Z"/>
+    <rect x="214" y="150" width="46" height="10"/><rect x="560" y="150" width="46" height="10"/>
+    <rect x="214" y="250" width="46" height="10"/><rect x="560" y="250" width="46" height="10"/>
+    <rect x="250" y="130" width="320" height="20"/>
+  </g>
+  <g fill="var(--sky2)" opacity=".55">
+    <path d="M300 450v-150q110-120 220 0v150Z"/>
+    <path d="M270 200h40v-20q-20-24-40 0Z"/><path d="M335 200h40v-20q-20-24-40 0Z"/><path d="M445 200h40v-20q-20-24-40 0Z"/><path d="M510 200h40v-20q-20-24-40 0Z"/>
+  </g>
+  <!-- far buildings -->
+  <g fill="var(--min)" opacity=".55">
+    <rect x="0" y="330" width="120" height="170"/><rect x="110" y="290" width="80" height="210"/><rect x="660" y="310" width="110" height="190"/><rect x="760" y="350" width="90" height="150"/><rect x="1060" y="300" width="140" height="200"/>
+  </g>
+  <!-- string lights -->
+  <path d="M0 40q300 70 600 10t600 30" stroke="#3b1d0a" stroke-width="2" fill="none"/>
+  <g id="lights"></g>
+  <!-- counter -->
+  <rect x="0" y="420" width="1200" height="80" fill="url(#wood)"/>
+  <rect x="0" y="414" width="1200" height="10" fill="#a8582a"/>
+  <ellipse cx="720" cy="440" rx="240" ry="20" fill="#1c0d04" opacity=".45"/>
+  <!-- tray -->
+  <g transform="translate(720 0)">
+    <path d="M-230 300h460l-40 136h-380Z" fill="url(#foil)"/>
+    <path d="M-230 300h460l-10 30h-440Z" fill="#d7dadd"/>
+    <path d="M-200 340l-4 10M-150 340l-3 90M-100 340l-2 92M-50 340v94M0 340v94M50 340v94M100 340l2 92M150 340l3 90" stroke="#9ea3a8" stroke-width="2" opacity=".5"/>
+    <g id="chips"></g>
+    <g id="meats"></g>
+    <path d="M-170 252q-40-6 -10 -24q50-20 120-14q40 4 70-10q50-16 110 4q50 18 20 36q-40 20-120 14q-80 10-190-6Z" fill="#ffd84d" opacity=".9"/>
+    <path d="M-190 230c40-30 50 20 90-8s50 26 90-4 50 22 90-6 50 20 90-2" stroke="#e2231a" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-180 214c40-24 60 18 100-6s50 22 90-2 60 20 100-4" stroke="#fffaf0" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-160 246c30-20 50 16 90-4s50 18 90 0 50 14 80-4" stroke="#5b2a0e" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="steam" stroke="#fffaf0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7">
+      <path d="M-90 150q-14-20 0-40t0-40"/><path d="M10 140q-14-20 0-40t0-40"/><path d="M110 150q-14-20 0-40t0-40"/>
+    </g>
+  </g>
+  <!-- sauce bottles -->
+  <g transform="translate(250 0)">
+    <rect x="0" y="300" width="58" height="122" rx="14" fill="#e2231a"/><rect x="18" y="270" width="22" height="34" rx="4" fill="#f4f4f2"/><rect x="8" y="316" width="12" height="90" rx="6" fill="#ff6a5c" opacity=".7"/>
+    <rect x="74" y="310" width="58" height="112" rx="14" fill="#fffaf0"/><rect x="92" y="282" width="22" height="32" rx="4" fill="#e2231a"/><rect x="82" y="326" width="12" height="80" rx="6" fill="#fff" />
+    <rect x="148" y="318" width="54" height="104" rx="14" fill="#5b2a0e"/><rect x="164" y="292" width="22" height="30" rx="4" fill="#f4f4f2"/><rect x="156" y="334" width="11" height="72" rx="6" fill="#8a4a1f"/>
+  </g>
+</svg>
+
+<section class="band dark" id="menu">
+  <div class="wrap">
+    <h2>The menu</h2>
+    <p class="muted">Every pack starts with a bed of hot chips and melted cheese. Pick your meat, your size and your sauces.</p>
+    <div class="menu-grid" id="packs"></div>
+    <div class="cols">
+      <div><h3>Add-ons</h3><ul class="list" id="addons"></ul></div>
+      <div><h3>Drinks</h3><ul class="list" id="drinks"></ul></div>
+      <div>
+        <h3>The holy trinity</h3>
+        <div class="sauce"><span class="dot" style="background:#e2231a"></span><div><b>Chilli</b><p class="muted" style="margin:0">Sweet-hot, the classic red stripe.</p></div></div>
+        <div class="sauce"><span class="dot" style="background:#fffaf0"></span><div><b>Garlic</b><p class="muted" style="margin:0">Thick, creamy toum-style garlic.</p></div></div>
+        <div class="sauce"><span class="dot" style="background:#5b2a0e"></span><div><b>Smoky BBQ</b><p class="muted" style="margin:0">Sticky and sweet. All three is the proper way.</p></div></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:22px;font-size:14px">Prices are sample figures in rupees and will change once costs are worked out.</p>
+  </div>
+</section>
+
+<section class="band" id="build">
+  <div class="wrap">
+    <h2>Build your pack</h2>
+    <p>Choose what goes in and send the order straight to us on WhatsApp.</p>
+    <div class="build">
+      <form id="builder">
+        <fieldset><legend>Meat</legend><div class="opts" id="o-meat"></div></fieldset>
+        <fieldset><legend>Size</legend><div class="opts" id="o-size"></div></fieldset>
+        <fieldset><legend>Sauces</legend><div class="opts" id="o-sauce"></div></fieldset>
+        <fieldset><legend>Extras</legend><div class="opts" id="o-extra"></div></fieldset>
+      </form>
+      <aside class="ticket" aria-live="polite">
+        <h3>Your order</h3>
+        <ul id="t-lines"></ul>
+        <div class="qty"><button type="button" id="minus" aria-label="One less">−</button><b id="q">1</b><span>pack(s)</span><button type="button" id="plus" aria-label="One more">+</button></div>
+        <div class="total"><span>Total</span><strong id="t-total">₹0</strong></div>
+        <a class="btn main" id="t-send" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center">Send on WhatsApp</a>
+        <button type="button" class="btn" id="reset" style="width:100%;justify-content:center;margin-top:8px">Start over</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="story">
+  <div class="wrap story">
+    <div>
+      <h2>What's a snack pack?</h2>
+      <p>The Halal Snack Pack, or HSP, grew up in the kebab shops of Sydney and Melbourne. It's a takeaway tray of chips, cheese and doner meat shaved off the spit, finished with chilli, garlic and BBQ sauce. Cheap, filling and best after 10 PM.</p>
+      <p>Hyderabad already knows late-night food and good halal meat. We're bringing the Aussie version to the city, made fresh in front of you and packed in the classic foil tray.</p>
+      <p class="muted">Our own story goes here once we open: who we are and why we started.</p>
+    </div>
+    <div class="layers" aria-label="Layers of a snack pack, top to bottom">
+      <div class="layer" style="background:#e2231a;color:#fff">Three sauces<small>chilli, garlic, BBQ</small></div>
+      <div class="layer" style="background:#8a4a1f;color:#fff">Doner meat<small>chicken or lamb, off the spit</small></div>
+      <div class="layer" style="background:#ffe08a;color:#2a1709">Melted cheese<small>mozzarella and cheddar</small></div>
+      <div class="layer" style="background:#f7c443;color:#2a1709">Hot chips<small>thick-cut, double-fried</small></div>
+      <div class="layer" style="background:#d7dadd;color:#2a1709">Foil tray<small>takeaway ready</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap story">
+    <div>
+      <h2>Find the stall</h2>
+      <p><b>Road No. 36, Jubilee Hills, Hyderabad 500033</b><br>Look for the yellow stall with the string lights.</p>
+      <ul class="hours" style="--bg:var(--ink)">
+        <li><span>Monday to Thursday</span><span>5 PM to 1 AM</span></li>
+        <li><span>Friday and Saturday</span><span>5 PM to 2 AM</span></li>
+        <li><span>Sunday</span><span>4 PM to 1 AM</span></li>
+      </ul>
+      <p>Call or WhatsApp: <b>+91 90000 00000</b></p>
+      <p class="muted" style="font-size:14px">Sample address, hours and number.</p>
+    </div>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="0 0 500 300" preserveAspectRatio="xMidYMid slice">
+        <rect width="500" height="300" fill="var(--sky1)"/>
+        <path d="M-10 210L520 120" stroke="var(--card)" stroke-width="34"/>
+        <path d="M150 -10L240 310" stroke="var(--card)" stroke-width="24"/>
+        <path d="M330 -10L380 310" stroke="var(--card)" stroke-width="18"/>
+        <circle cx="70" cy="70" r="40" fill="#7fbf5a" opacity=".6"/><circle cx="430" cy="250" r="50" fill="#7fbf5a" opacity=".6"/>
+        <text x="40" y="196" font-size="15" font-weight="700" fill="var(--ink)" transform="rotate(-9.6 40 196)">Road No. 36</text>
+        <g transform="translate(272 150)"><path d="M0 0c-22-26-30-38-30-52a30 30 0 0 1 60 0c0 14-8 26-30 52Z" fill="#e2231a"/><circle cy="-52" r="11" fill="#fffaf0"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="order">
+  <div class="wrap">
+    <h2>Order now</h2>
+    <p class="muted">Pick up at the stall, or get it delivered across Hyderabad.</p>
+    <div class="order">
+      <a href="https://wa.me/?text=Hi%20V%20Square!%20I'd%20like%20to%20order%3A%20" target="_blank" rel="noopener" style="background:#25d366;color:#0b2e17">WhatsApp<span>Order ahead, skip the queue</span></a>
+      <a href="https://www.swiggy.com/" target="_blank" rel="noopener" style="background:#fc8019;color:#2a1709">Swiggy<span>Delivery, 30 to 40 minutes</span></a>
+      <a href="https://www.zomato.com/hyderabad" target="_blank" rel="noopener" style="background:#e23744;color:#fff">Zomato<span>Delivery and dine-out deals</span></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" style="background:var(--bg);color:var(--ink)">Instagram<span>Follow for new sauces and offers</span></a>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:16px">Links open the main sites until our own pages are live.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <b>V Square (V²), Hyderabad</b>
+  <span>Halal meat · Made fresh to order · Draft website</span>
+</footer>
+
+<script>
+{
+const packs=[
+  {id:"chicken",name:"Classic Chicken",desc:"Halal chicken doner, chips, cheese, all three sauces.",p:[199,299,449],tag:"Best seller"},
+  {id:"lamb",name:"Lamb Doner",desc:"Spiced lamb shaved off the spit, the original Aussie style.",p:[249,359,529]},
+  {id:"mixed",name:"Mixed Meat",desc:"Half chicken, half lamb, for when you can't choose.",p:[239,349,509]},
+  {id:"veg",name:"Paneer or Falafel",desc:"Grilled peri-peri paneer or crispy falafel. Fully vegetarian.",p:[179,269,399],tag:"Veg"}
+];
+const sizes=["Small","Regular","Large"];
+const sauces=["Chilli","Garlic","Smoky BBQ","Hot sauce","Mint mayo"];
+const extras=[["Extra cheese",40],["Jalapeños",30],["Extra meat",90],["Fried egg",30],["Pickled onions",20]];
+const drinks=[["Masala lemon soda",60],["Iced Milo",90],["Cold coffee",80],["Soft drink can",50],["Water",20]];
+const rs=n=>"₹"+n.toLocaleString("en-IN");
+const $=id=>document.getElementById(id);
+
+$("packs").innerHTML=packs.map(k=>`<article class="pack">${k.tag?`<span class="tag">${k.tag}</span>`:""}<h3>${k.name}</h3><p>${k.desc}</p><div class="sizes">${k.p.map((v,i)=>`<div>${sizes[i]}<strong>${rs(v)}</strong></div>`).join("")}</div></article>`).join("");
+$("addons").innerHTML=extras.map(([n,v])=>`<li><span>${n}</span><span>+${rs(v)}</span></li>`).join("");
+$("drinks").innerHTML=drinks.map(([n,v])=>`<li><span>${n}</span><span>${rs(v)}</span></li>`).join("");
+
+const opt=(name,type,id,label,extra,checked)=>`<input type="${type}" name="${name}" id="${name}-${id}" value="${id}"${checked?" checked":""}><label for="${name}-${id}">${label}${extra?` <em>${extra}</em>`:""}</label>`;
+$("o-meat").innerHTML=packs.map((k,i)=>opt("meat","radio",k.id,k.name,"",i==0)).join("");
+$("o-size").innerHTML=sizes.map((s,i)=>opt("size","radio",i,s,"",i==1)).join("");
+$("o-sauce").innerHTML=sauces.map((s,i)=>opt("sauce","checkbox",i,s,i>2?"+₹15":"",i<3)).join("");
+$("o-extra").innerHTML=extras.map(([n,v],i)=>opt("extra","checkbox",i,n,"+"+rs(v),false)).join("");
+
+let qty=1;
+const defaults=()=>{$("builder").reset();qty=1;render()};
+function render(){
+  const f=$("builder");
+  const pk=packs.find(k=>k.id==f.meat.value)||packs[0];
+  const si=+f.size.value||0;
+  const sc=[...f.querySelectorAll('[name=sauce]:checked')].map(e=>+e.value);
+  const ex=[...f.querySelectorAll('[name=extra]:checked')].map(e=>+e.value);
+  const lines=[[`${pk.name}, ${sizes[si]}`,pk.p[si]]];
+  sc.filter(i=>i>2).forEach(i=>lines.push([sauces[i],15]));
+  ex.forEach(i=>lines.push([extras[i][0],extras[i][1]]));
+  const each=lines.reduce((a,l)=>a+l[1],0);
+  $("t-lines").innerHTML=lines.map(([n,v])=>`<li><span>${n}</span><span>${rs(v)}</span></li>`).join("")+`<li class="muted"><span>Sauces: ${sc.length?sc.map(i=>sauces[i]).join(", "):"none"}</span></li>`;
+  $("q").textContent=qty;
+  $("t-total").textContent=rs(each*qty);
+  const msg=`Hi V Square! I'd like ${qty} x ${pk.name} (${sizes[si]}) with ${sc.length?sc.map(i=>sauces[i]).join(", "):"no sauce"}${ex.length?", plus "+ex.map(i=>extras[i][0]).join(", "):""}. Total ${rs(each*qty)}.`;
+  $("t-send").href="https://wa.me/?text="+encodeURIComponent(msg);
+}
+$("builder").addEventListener("change",render);
+$("builder").addEventListener("submit",e=>e.preventDefault());
+$("plus").addEventListener("click",()=>{qty=Math.min(20,qty+1);render()});
+$("minus").addEventListener("click",()=>{qty=Math.max(1,qty-1);render()});
+$("reset").addEventListener("click",defaults);
+render();
+
+// scene: chips, meat and lights stamped with a seeded random
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const NS="http://www.w3.org/2000/svg";
+const use=(g,ref,x,y,a,k)=>{const u=document.createElementNS(NS,"use");u.setAttribute("href",ref);u.setAttribute("transform",`translate(${x} ${y}) rotate(${a}) scale(${k})`);g.appendChild(u)};
+const cg=$("chips");for(let i=0;i<46;i++){use(cg,"#chip",-200+r()*400,250+r()*60,-70+r()*140,.9+r()*.5)}
+const mg=$("meats");for(let i=0;i<14;i++){use(mg,"#meat",-170+r()*340,232+r()*36,-25+r()*50,.9+r()*.5)}
+const lg=$("lights");const q=(a,b,c,t)=>(1-t)**2*a+2*t*(1-t)*b+t*t*c;for(let i=0;i<13;i++){const x=40+i*92;const y=x<=600?q(40,110,50,x/600):q(50,-10,80,(x-600)/600);use(lg,"#lamp",x,y,0,1)}
+}
+</script>
+</body>
+</html>
